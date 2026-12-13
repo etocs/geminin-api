@@ -75,8 +75,9 @@ serve(async (request) => {
       headers: headers,
       body: request.body
     });
-  } catch (error) {
-    console.error('Failed to fetch:', error);
+  } catch {
+    // Request errors may embed a full URL, including query credentials.
+    console.error('Upstream request failed');
     return new Response('Internal Server Error', { status: 500 });
   }
 });
